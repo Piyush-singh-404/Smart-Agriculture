@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture Platform - SRMU Lucknow</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)), 
+                        url('/static/images/bg_agriculture.png') no-repeat center center fixed; 
+            background-size: cover;
+            color: #ffffff;
+            font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background: rgba(11, 110, 46, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            box-sizing: border-box;
+            z-index: 1000;
+            border-bottom: 2px solid #2bc45f;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #e0f2e9;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #ffd700;
+        }
+
+        /* Container Layout */
+        .main-container {
+            max-width: 950px;
+            margin: 150px auto 60px;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* Hero Text Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 10px;
+        }
+
+        .header-section h1 {
+            font-size: 46px;
+            margin: 0 0 15px 0;
+            color: #ffffff;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            display: block;
+        }
+
+        .header-section p {
+            font-size: 19px;
+            color: #ffd700;
+            margin: 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+            font-weight: 600;
+        }
+
+        /* Form Container layout */
+        .form-container-table {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+            color: #222;
+            border: 3px solid #23a951;
+        }
+
+        .input-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 15px 20px;
+            margin-top: -10px;
+        }
+
+        .input-table td {
+            padding: 0;
+            vertical-align: middle;
+            border: none;
+        }
+
+        .input-table label {
+            display: block;
+            font-weight: 700;
+            color: #0b6e2e;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .input-table input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ccdcd0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 15px;
+            background-color: #fcfdfc;
+            color: #111;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .input-table input:focus {
+            border-color: #23a951;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(35, 169, 81, 0.4);
+            outline: none;
+        }
+
+        /* Action Button */
+        .submit-btn {
+            background: linear-gradient(135deg, #1fa349, #0b6e2e);
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 22px rgba(11, 110, 46, 0.4);
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #25be57, #0d8337);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(11, 110, 46, 0.6);
+        }
+
+        /* Result Presentation Box */
+        .result-box {
+            margin-top: 40px;
+            background: #ffffff;
+            border-left: 8px solid #ffbc00;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            color: #222;
+        }
+
+        /* Content Sections Structure */
+        section {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 45px;
+            border-radius: 20px;
+            margin-top: 50px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+            color: #2c3e50;
+            border-top: 6px solid #23a951;
+        }
+
+        section h2 {
+            color: #0b6e2e;
+            font-size: 28px;
+            border-bottom: 3px solid #e8f5ec;
+            padding-bottom: 14px;
+            margin-top: 0;
+        }
+
+        section h3 {
+            color: #115327;
+            font-size: 20px;
+            margin-top: 30px;
+        }
+
+        /* Info Table */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-table th, .info-table td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid #edf2f0;
+        }
+
+        .info-table th {
+            background-color: #0b6e2e;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .info-table tr:nth-child(even) {
+            background-color: #f4faf6;
+        }
+
+        /* Developer Profile Card Layout */
+        .developer-section-grid {
+            display: table;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .developer-column {
+            display: table-cell;
+            width: 35%;
+            vertical-align: top;
+            padding-right: 25px;
+        }
+
+        .info-column {
+            display: table-cell;
+            width: 65%;
+            vertical-align: top;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #f4faf6, #eaf5ee);
+            border: 2px solid #b6dbbf;
+            border-radius: 16px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 12%; 
+            border: 4px solid #23a951;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        .profile-card h3 {
+            margin: 5px 0;
+            color: #0b6e2e;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .profile-card p {
+            margin: 4px 0;
+            color: #444;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .badge-course {
+            background-color: #23a951;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .contact-card-details {
+            background: #f7faf8;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e1ebe5;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .contact-us ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-us li {
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .contact-us a {
+            color: #0b6e2e;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .contact-us a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🌱 Smart Agri - SRMU</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#about-project">About Project</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        
+        <div class="header-section">
+            <h1>Crop Recommendation System</h1>
+            <p>Enter the soil and climatic parameters to get the best crop prediction.</p>
+        </div>
+
+        <div class="form-container-table">
+            <form action="/predict#result-pointer" method="POST">
+                <table class="input-table">
+                    <tr>
+                        <td style="width: 33.33%;">
+                            <label for="nitrogen">🧪 Nitrogen (N)</label>
+                            <input type="number" step="any" id="nitrogen" name="nitrogen" placeholder="e.g. 50" required>
+                        </td>
+                        <td style="width: 33.33%;">
+                            <label for="phosphorus">🧪 Phosphorus (P)</label>
+                            <input type="number" step="any" id="phosphorus" name="phosphorus" placeholder="e.g. 40" required>
+                        </td>
+                        <td style="width: 33.33%;">
+                            <label for="potassium">🧪 Potassium (K)</label>
+                            <input type="number" step="any" id="potassium" name="potassium" placeholder="e.g. 35" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="temperature">🌡️ Temperature (°C)</label>
+                            <input type="number" step="any" id="temperature" name="temperature" placeholder="e.g. 25.5" required>
+                        </td>
+                        <td>
+                            <label for="humidity">💧 Humidity (%)</label>
+                            <input type="number" step="any" id="humidity" name="humidity" placeholder="e.g. 80.4" required>
+                        </td>
+                        <td>
+                            <label for="ph">🧬 pH Level</label>
+                            <input type="number" step="any" id="ph" name="ph" placeholder="e.g. 6.5" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <label for="rainfall">🌧️ Rainfall (mm)</label>
+                            <input type="number" step="any" id="rainfall" name="rainfall" placeholder="e.g. 200.2" required>
+                        </td>
+                    </tr>
+                </table>
+                <button type="submit" class="submit-btn">Predict Best Crop</button>
+            </form>
+        </div>
+
+        <div id="result-pointer"></div>
+        {% if prediction %}
+        <div class="result-box">
+            <h2 style="margin: 0; color: #111; font-size: 26px;">Recommended Crop: <span style="color: #0b6e2e;">{{ prediction }}</span></h2>
+            <hr style="border: 0; border-top: 2px solid #e0efe5; margin: 18px 0;">
+            <div style="font-size: 16px; color: #333;">
+                <p style="margin: 12px 0;">🧪 <strong>Recommended Fertilizer:</strong> {{ fertilizer }}</p>
+                <p style="margin: 12px 0;">💧 <strong>Water Requirement:</strong> {{ water }}</p>
+                <p style="margin: 12px 0;">⏱️ <strong>Estimated Crop Duration:</strong> {{ duration }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <section id="about-project">
+            <h2>ℹ️ About Smart Agriculture Platform</h2>
+            <p style="line-height: 1.8; font-size: 16px;">
+                <strong>Smart Agriculture Platform</strong> ek modern technology-driven solution hai jo traditional farming methods ko optimization data se transform karta hai. Sahi faisla na lene par na sirf mitti ki urvara shakti (fertility) kharab hoti hai, balki farmers ko bada financial loss bhi jhelna padta hai.
+            </p>
+
+            <h3>⚙️ Technical Process Flow</h3>
+            <div style="background-color: #f4faf6; border-left: 5px solid #23a951; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <ol style="margin: 0; padding-left: 20px; line-height: 1.9; font-size: 15px;">
+                    <li><strong>Data Input:</strong> User mitti ke chemical elements (N, P, K) aur climate attributes forms me submit karta hai.</li>
+                    <li><strong>Algorithmic Combination:</strong> Backend compiler rules data combinations ko analytics parameters par process karte hain.</li>
+                </ol>
+            </div>
+
+            <h3>🧪 Significance of Parameters</h3>
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Scientific Significance / Role in Farming</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nitrogen (N)</strong></td>
+                        <td>Paudhon ke pitton (leaves) ke vikas aur green color ke liye sabse zaroori hai.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phosphorus (P)</strong></td>
+                        <td>Roots (jadon) ke mazbooti aur phool-fal ke structural setup me madad karta hai.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Potassium (K)</strong></td>
+                        <td>Crops ko beemariyon se ladne ki shakti aur water balance maintain karne me help karta hai.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact-us" class="contact-us">
+            <h2>📞 Contact Our Developer Team</h2>
+            <p style="line-height: 1.6; margin-bottom: 25px;">Agar aapko is platform, precision system architecture, ya implementation engineering se related koi query hai, toh aap direct connect kar sakte hain:</p>
+            
+            <div class="developer-section-grid">
+                <div class="developer-column">
+                    <div class="profile-card">
+                        <img src="/static/images/piyush.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png';" class="profile-img" alt="Piyush">
+                        <h3>Piyush Kumar Singh</h3>
+                        <span class="badge-course">B.Tech (CSE)</span>
+                        <p style="margin-top: 8px;"><strong>Batch:</strong> 2023 - 2027</p>
+                    </div>
+                </div>
+
+                <div class="info-column">
+                    <div class="contact-card-details">
+                        <ul>
+                            <li>📧 <strong>Engineering Support:</strong> <a href="mailto:smartagribypiyush@gmail.com">smartagribypiyush@gmail.com</a></li>
+                            <li>📞 <strong>Contact Number:</strong> <a href="tel:+919129860367">+91 9129860367</a></li>
+                            <li>💻 <strong>GitHub Profile:</strong> <a href="https://github.com/Piyush-singh-404" target="_blank">github.com/Piyush-singh-404</a></li>
+                            <li style="margin-top: 15px; border-top: 1px solid #e1ebe5; padding-top: 15px;">
+                                📍 <strong>Development Lab:</strong> <br>
+                                <span style="font-weight: bold; color: #111; font-size: 14px;">Center for Precision Agriculture & IoT Innovations, Shri Ramswaroop Memorial University (SRMU), Lucknow</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>

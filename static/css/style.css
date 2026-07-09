@@ -1,0 +1,154 @@
+/* ===== General Styles ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f9f4;
+    color: #333;
+}
+
+/* ===== Navigation Bar ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0b6e2e;
+    padding: 15px 30px;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.navbar .nav-links li {
+    margin-left: 20px;
+}
+
+.navbar .nav-links a {
+    color: #e2f3e2;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover, .navbar .nav-links a.active {
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== Main Container ===== */
+.main-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.header-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header-section h1 {
+    color: #0b6e2e;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.header-section p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* ===== Form Styles ===== */
+.prediction-form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+    font-size: 14px;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #0b6e2e;
+}
+
+/* ===== Button ===== */
+.submit-btn {
+    grid-column: span 2;
+    background-color: #0b6e2e;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #095324;
+}
+
+/* ===== Result Box ===== */
+.result-box {
+    margin-top: 30px;
+    background-color: #e2f3e2;
+    border-left: 6px solid #0b6e2e;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.result-box h2 {
+    margin: 0;
+    color: #333;
+    font-size: 22px;
+}
+
+.result-box span {
+    color: #0b6e2e;
+    font-weight: bold;
+}
